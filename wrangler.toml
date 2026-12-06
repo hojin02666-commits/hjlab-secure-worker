@@ -1,0 +1,21 @@
+name = "hjlab-secure"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Run only on /secure and everything below it.
+# Cloudflare Access (tunnel-secure app) runs before this Worker.
+routes = [
+  { pattern = "tunnel.hjlab.biz/secure*", zone_name = "hjlab.biz" }
+]
+
+# Private R2 bucket that holds the flag images (kr.svg, us.svg, ...)
+[[r2_buckets]]
+binding = "FLAGS"
+bucket_name = "hjlab-flags"
+
+[vars]
+# Fill these in to verify the Access JWT signature (recommended).
+# TEAM_DOMAIN: https://<team-name>.cloudflareaccess.com
+# POLICY_AUD:  Access > Applications > tunnel-secure > Overview > Application Audience (AUD) Tag
+TEAM_DOMAIN = "https://hjlee-test.cloudflareaccess.com"
+POLICY_AUD = "bb17c4573291517637595d758840f87ba2d2dbe3b900020b96ea1a059fbd13a7"

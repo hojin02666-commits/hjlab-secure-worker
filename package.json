@@ -1,0 +1,15 @@
+{
+  "name": "hjlab-secure-worker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cloudflare Worker that returns the Access-authenticated identity and serves country flags from a private R2 bucket",
+  "scripts": {
+    "dev": "wrangler dev --remote",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail"
+  },
+  "devDependencies": {
+    "flag-icons": "^7.2.3",
+    "wrangler": "^4.0.0"
+  }
+}
